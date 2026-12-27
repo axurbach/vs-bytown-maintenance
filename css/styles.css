@@ -590,3 +590,9 @@ button { cursor: pointer; }
 .legal li { margin-bottom: .4em; }
 .legal a { text-decoration: underline; }
 .legal [hidden] { display: none; }
+
+/* ---------- Mobile swipe fix ---------- */
+html, body { overflow-x: clip; }  /* stops the page sliding sideways */
+.compare { touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: ew-resize; }
+.compare img { -webkit-user-drag: none; pointer-events: none; }
+.compare__range { pointer-events: none; }  /* still works with a keyboard */
