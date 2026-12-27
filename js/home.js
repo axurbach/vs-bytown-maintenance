@@ -76,10 +76,41 @@
       box.style.setProperty('--pos', shown + '%');
       frame = shown === target ? null : requestAnimationFrame(draw);
     }
-    range.addEventListener('input', function () {
-      target = parseFloat(range.value);
+    function moveTo(value) {
+      target = Math.max(0, Math.min(100, value));
+      range.value = target;              // keeps the keyboard arrows in step
       if (!frame) frame = requestAnimationFrame(draw);
+    }
+
+    range.addEventListener('input', function () { moveTo(parseFloat(range.value)); });
+
+    // Finger and mouse: drag anywhere on the photo (phones can't grab the range input's thin handle)
+    var startX = null, startY = 0, dragging = false;
+    function follow(e) {
+      var rect = box.getBoundingClientRect();
+      moveTo((e.clientX - rect.left) / rect.width * 100);
+    }
+    box.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      dragging = e.pointerType === 'mouse';
+      box.setPointerCapture(e.pointerId);
+      if (dragging) { e.preventDefault(); follow(e); }
     });
+    box.addEventListener('pointermove', function (e) {
+      if (startX === null) return;
+      // on touch, wait for a clearly sideways move so scrolling the page doesn't nudge the divider
+      var dx = Math.abs(e.clientX - startX), dy = Math.abs(e.clientY - startY);
+      if (!dragging) dragging = dx > 6 && dx > dy;
+      if (dragging) follow(e);
+    });
+    box.addEventListener('pointerup', function (e) {
+      if (startX !== null) follow(e);    // a simple tap also moves the divider
+      startX = null;
+    });
+    box.addEventListener('pointercancel', function () { startX = null; });   // the page started scrolling
+
     draw();
   });
 
