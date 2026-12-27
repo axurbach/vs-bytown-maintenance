@@ -80,22 +80,3 @@ subject near the centre. Keep each file under about 300 KB (export JPEGs at abou
 | `og-image.jpg` | picture shown when the site is shared | 1200 x 630 |
 
 The before and after photos of one job must be the **same size and framing** so the slider lines up.
-
-## How it behaves
-
-- **Breakpoint:** the desktop layout starts at 900px wide. Below that you get the mobile layout.
-- **Language (EN / FR):** the site always starts in English, including after a reload. The selected language is bold and underlined.
-  If a visitor switches to French and then clicks to another page of the site (policies, thank-you page, back home), French comes with them.
-- **Contact form:** sent through Formspree without leaving the page, then opens `thanks.html`. If sending fails, a message appears under the form.
-  Name and Email are required, Message is optional. A hidden spam-trap field catches bots.
-- **Before/after slider:** drag with a mouse or finger, or use the left/right arrow keys. It starts at 50%.
-- **Carousel:** Back/Next on desktop, arrows with "1 / 3" on mobile. It loops. All cards are the same height.
-  Changing slides cross-fades: the old cards dissolve into the new ones (`FADE_TIME` in `js/home.js` sets the speed).
-- **Slider glide:** the divider eases toward the finger or mouse instead of jumping. For a stiffer feel, raise the `0.3` in `draw()` in `js/home.js` (up to 1 = no glide).
-- **Show More / Show Less (mobile only):** the list slides open to reveal Appliance Installation, Carpentry and "& More", and the button becomes "Show Less" (French: `services.showless`).
-  Speed is `DURATION` in `js/home.js`. On desktop all services are always shown.
-- **Logo:** always opens `index.html` (the home page, at the top).
-- **Reduced motion:** visitors who ask their device for less motion get instant changes instead of fades and glides.
-- **Mobile menu:** Escape closes it, and the keyboard cannot reach the page behind it while it is open.
-- **Header:** it scrolls away with the page (it is not fixed).
-- **Thank-you page** is hidden from search engines (`noindex`) so visits to it only come from real form submissions.
