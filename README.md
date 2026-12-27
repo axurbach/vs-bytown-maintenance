@@ -31,7 +31,6 @@ images/               photos, logo, icons
 
 - [ ] **Formspree ID** in `index.html`: change `https://formspree.io/f/YOUR_ID` to your real form address.
 - [ ] **Web address** in `index.html`: change `YOUR_DOMAIN` (used for the picture that shows when the site is shared).
-- [ ] **Job 2 and 3 captions** (`index.html` and `translations.js`, keys `ba.2.*`, `ba.3.*`) are drafts written from the photos. Confirm with Thomas.
 - [ ] **French text**: have a French speaker read `js/translations.js` and the French blocks in the three policy pages.
 - [ ] **Policy pages**: generic plain-language drafts, not legal advice. Thomas should read them and update the "Last updated" date when anything changes.
 - [ ] **If analytics or ads are added later**: update the Privacy Policy and Cookie Policy (both say the site uses neither).
