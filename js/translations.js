@@ -80,7 +80,7 @@ window.translations = {
 
     /* ---------- Thank-you page ---------- */
     "thanks.title": "Merci!",
-    "thanks.text": "Nous avons bien reçu votre message et communiquerons avec vous au cours de la semaine pour planifier une rencontre préliminaire gratuite et une soumission. Si vous avez besoin de nous joindre plus tôt, écrivez-nous à bytownmaintenance@gmail.com ou appelez-nous au <span class=\"nowrap\">(613) 581-6640</span>.",
+    "thanks.text": "Nous avons bien reçu votre message et communiquerons avec vous au cours de la semaine pour planifier une rencontre préliminaire gratuite et une soumission. Si vous avez besoin de nous joindre plus tôt, écrivez-nous à bytownmaintenance@gmail.com",
     "thanks.back": "Retour à l'accueil",
 
     /* ---------- Alt text and screen-reader labels (plain text only) ---------- */
